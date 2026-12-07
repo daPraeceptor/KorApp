@@ -23,6 +23,7 @@ const VYER = [
   'src/screens/PlayScreen.tsx',
   'src/screens/SongsScreen.tsx',
   'src/screens/SettingsScreen.tsx',
+  'src/screens/ChoirAdminHamtning.tsx',
   'src/components/ui.tsx',
   'src/components/Keyboard.tsx',
   'src/components/TempoWheel.tsx',

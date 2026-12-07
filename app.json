@@ -43,7 +43,13 @@
     "plugins": [
       "react-native-audio-api",
       "expo-localization",
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ]
     ],
     "extra": {
       "eas": {

@@ -40,6 +40,7 @@ import { VolumeNotice } from '../components/VolumeNotice';
 import { haptik } from '../haptics';
 import { T } from '../i18n';
 import { ärLiggande } from '../orientering';
+import { ChoirAdminHämtning } from './ChoirAdminHamtning';
 import { klaviaturSpann } from './klaviaturSpann';
 import { useAppState } from '../state/AppState';
 import { getPulse } from '../state/pulse';
@@ -1831,6 +1832,10 @@ export function SongsScreen({
           </View>
         </Card>
       )}
+
+      {/* Spellistor från ChoirAdmin blir mappar, så knappen står intill
+          mappskapandet. Göms i låst läge, som allt annat som ändrar. */}
+      {locked ? null : <ChoirAdminHämtning />}
 
       {/* Varningsdialogen på webben: Apples form — tonad skärm bakom och
           rutan i mitten med det röda valet sist. Telefonen använder

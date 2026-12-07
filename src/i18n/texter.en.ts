@@ -82,6 +82,36 @@ export const en: Texter = {
       'The app is locked in concert mode: only playback is possible. Unlock with the padlock at the top right, or with the slider at the end of the list.',
   },
 
+  choiradmin: {
+    rubrik: 'ChoirAdmin',
+    ingress:
+      'Fetch a playlist from ChoirAdmin. It becomes a folder here, with tempo and starting notes from the score.',
+    öppna: 'Fetch playlist from ChoirAdmin',
+    loggaInText: 'Sign in with your ChoirAdmin account. The password is not saved.',
+    epost: 'Email',
+    lösenord: 'Password',
+    loggaIn: 'Sign in',
+    loggaUt: 'Sign out',
+    stäng: 'Close',
+    hämtar: 'Fetching …',
+    hämta: 'Fetch',
+    hämtaIgen: 'Fetch again',
+    ingaKörer: 'The account is not an approved member of any choir.',
+    ingaSpellistor: 'The choir has no playlists.',
+    hämtarLåt: (nummer: number, antal: number) => `Reading scores: ${nummer} of ${antal}`,
+    klart: (namn: string, tillagda: number, uppdaterade: number, oförändrade: number) =>
+      `“${namn}”: ${tillagda} new, ${uppdaterade} updated, ${oförändrade} unchanged.`,
+    utanToner: (antal: number) =>
+      antal === 1
+        ? 'One song has no readable score and got no notes.'
+        : `${antal} songs have no readable score and got no notes.`,
+    felInloggning: 'Wrong email or password.',
+    felUtgånget: 'The sign-in is no longer valid. Sign in again.',
+    felSpärrad: 'Too many failed attempts. Wait fifteen minutes and try again.',
+    felNekad: 'The account is not allowed to read this.',
+    felNät: 'Could not reach ChoirAdmin. Check the connection and try again.',
+  },
+
   inst: {
     volym: 'Volume',
     ljudstyrka: 'Loudness',

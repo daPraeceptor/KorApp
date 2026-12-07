@@ -93,6 +93,38 @@ export const sv = {
       'Appen är låst i konsertläge: bara uppspelning är möjlig. Lås upp med hänglåset uppe till höger, eller med draglåset sist i listan.',
   },
 
+  choiradmin: {
+    rubrik: 'ChoirAdmin',
+    ingress:
+      'Hämta en spellista från ChoirAdmin. Den blir en mapp här, med tempo och starttoner ur noterna.',
+    öppna: 'Hämta spellista från ChoirAdmin',
+    loggaInText: 'Logga in med ditt ChoirAdmin-konto. Lösenordet sparas inte.',
+    epost: 'E-post',
+    lösenord: 'Lösenord',
+    loggaIn: 'Logga in',
+    loggaUt: 'Logga ut',
+    stäng: 'Stäng',
+    hämtar: 'Hämtar …',
+    hämta: 'Hämta',
+    hämtaIgen: 'Hämta igen',
+    ingaKörer: 'Kontot är inte godkänd medlem i någon kör.',
+    ingaSpellistor: 'Kören har inga spellistor.',
+    hämtarLåt: (nummer: number, antal: number) => `Läser noter: ${nummer} av ${antal}`,
+    klart: (namn: string, tillagda: number, uppdaterade: number, oförändrade: number) =>
+      `«${namn}»: ${tillagda} ${tillagda === 1 ? 'ny' : 'nya'}, ${uppdaterade} ${
+        uppdaterade === 1 ? 'uppdaterad' : 'uppdaterade'
+      }, ${oförändrade} ${oförändrade === 1 ? 'oförändrad' : 'oförändrade'}.`,
+    utanToner: (antal: number) =>
+      antal === 1
+        ? 'En låt saknar läsbara noter och fick inga toner.'
+        : `${antal} låtar saknar läsbara noter och fick inga toner.`,
+    felInloggning: 'Fel e-post eller lösenord.',
+    felUtgånget: 'Inloggningen gäller inte längre. Logga in igen.',
+    felSpärrad: 'För många felaktiga försök. Vänta en kvart och försök igen.',
+    felNekad: 'Kontot får inte läsa det här.',
+    felNät: 'Det gick inte att nå ChoirAdmin. Kontrollera uppkopplingen och försök igen.',
+  },
+
   inst: {
     volym: 'Volym',
     ljudstyrka: 'Ljudstyrka',

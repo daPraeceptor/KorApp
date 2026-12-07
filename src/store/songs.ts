@@ -37,6 +37,12 @@ export interface Song {
    * ordningen fanns.
    */
   sortIndex: number;
+  /**
+   * Bara på låtar hämtade från ChoirAdmin: en kontrollsumma över det låten
+   * byggdes av där. Nästa hämtning jämför mot den för att se om något
+   * ändrats på servern, utan att behöva läsa notfilen igen.
+   */
+  sourceStamp?: string;
 }
 
 /** En mapp att samla låtar i, till exempel en konsert eller en termin. */
@@ -222,6 +228,9 @@ export function normalizeSong(raw: unknown): Song | null {
         : null,
     // Bibliotek sparade före ordningen fanns får noll och sorteras på titel.
     sortIndex: Math.max(0, Math.round(number(value.sortIndex, 0))),
+    ...(typeof value.sourceStamp === 'string' && value.sourceStamp.length <= MAX_ID
+      ? { sourceStamp: value.sourceStamp }
+      : {}),
   };
 }
 

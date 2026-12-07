@@ -69,6 +69,7 @@ import {
 import { setPulse } from './pulse';
 import { T, sättSpråk, systemspråk } from '../i18n';
 import { läsInKopia } from '../backup/bibliotekskopia';
+import { vävInSpellista } from '../choiradmin/spellista';
 
 export type { PlayDirection } from '../store/songs';
 export type { MetronomeVisualStyle, Settings, StartTab } from './settings';
@@ -271,6 +272,15 @@ interface AppStateValue {
    * raderar aldrig. Null när filen inte är en bibliotekskopia.
    */
   importeraKopia: (json: string) => { tillagda: number; uppdaterade: number } | null;
+  /**
+   * Lägger in en spellista hämtad från ChoirAdmin som en mapp. Nya låtar
+   * läggs till och ändrade byts ut; se vävInSpellista.
+   */
+  läggInSpellista: (
+    mapp: Folder,
+    ordning: string[],
+    hämtade: Song[],
+  ) => { tillagda: number; uppdaterade: number; oförändrade: number };
   updateSong: (id: string, patch: Partial<Song>) => void;
   deleteSong: (id: string) => void;
   clearCurrentSong: () => void;
@@ -597,6 +607,20 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     [songs, folders],
   );
 
+  const läggInSpellista = useCallback(
+    (mapp: Folder, ordning: string[], hämtade: Song[]) => {
+      const resultat = vävInSpellista(songs, folders, mapp, ordning, hämtade);
+      setSongs(resultat.songs);
+      setFolders(resultat.folders);
+      return {
+        tillagda: resultat.tillagda,
+        uppdaterade: resultat.uppdaterade,
+        oförändrade: resultat.oförändrade,
+      };
+    },
+    [songs, folders],
+  );
+
   const addFolder = useCallback((name: string) => {
     const folder = createFolder(name);
     setFolders((current) => sortFolders([...current, folder]));
@@ -738,6 +762,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       moveSongInFolder,
       addSong,
       importeraKopia,
+      läggInSpellista,
       updateSong,
       deleteSong,
       clearCurrentSong,
@@ -772,6 +797,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       moveSongInFolder,
       addSong,
       importeraKopia,
+      läggInSpellista,
       updateSong,
       deleteSong,
       clearCurrentSong,
