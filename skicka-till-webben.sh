@@ -31,6 +31,9 @@ NETRC="${NETRC:-$(cd "$(dirname "$0")/.." && pwd)/_netrc_kormetronom}"
 HAR="$(cd "$(dirname "$0")" && pwd)"
 DIST="$HAR/dist"
 
+# Mellanleden till FTP-serverns certifikat, se filen.
+source "$HAR/verktyg/ftp-certifikat.sh"
+
 if [ ! -f "$NETRC" ]; then
   echo "Hittar inte $NETRC — inloggningsuppgifterna saknas." >&2
   exit 1

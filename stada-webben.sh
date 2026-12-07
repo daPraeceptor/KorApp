@@ -24,6 +24,9 @@ KAT="/public_html/_expo/static/js/web"
 NETRC="${NETRC:-$(cd "$(dirname "$0")/.." && pwd)/_netrc_kormetronom}"
 DIST="$(cd "$(dirname "$0")" && pwd)/dist"
 
+# Mellanleden till FTP-serverns certifikat, se filen.
+source "$(cd "$(dirname "$0")" && pwd)/verktyg/ftp-certifikat.sh"
+
 if [ ! -f "$NETRC" ]; then
   echo "Hittar inte $NETRC — inloggningsuppgifterna saknas." >&2
   exit 1
